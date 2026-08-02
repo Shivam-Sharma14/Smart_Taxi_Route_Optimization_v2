@@ -125,14 +125,16 @@ if page == "Prediction":
 
     if st.button("🚖 Predict Route"):
 
-        st.session_state["result"] = predict_eta(
-            pickup_lat,
-            pickup_lon,
-            drop_lat,
-            drop_lon,
-            passenger_count,
-            vendor_id
-        )
+        with st.spinner("🚖 Calculating Best Route..."):
+
+            st.session_state["result"] = predict_eta(
+                pickup_lat,
+                pickup_lon,
+                drop_lat,
+                drop_lon,
+                passenger_count,
+                vendor_id
+            )
 
 # =====================================================
 # SHOW RESULT AFTER BUTTON CLICK
