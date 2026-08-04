@@ -120,6 +120,7 @@ def predict_eta(
     # --------------------------------------
 
     prediction = float(xgb_model.predict(input_df)[0])
+    prediction = max(float(prediction), 60)
 
     # --------------------------------------
     # Route Quality

@@ -38,22 +38,19 @@ load_css()
 # HEADER
 # ==========================================
 
-st.markdown(
-    """
-    <div class="main-title">
-        🚖 Smart Taxi Route Optimization
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div style="text-align:center;padding:20px;background:#1E3A8A;border-radius:15px;color:white;">
 
-st.markdown(
-    """
-    <div class="sub-title">
-        Machine Learning Based ETA Prediction using XGBoost
-    </div>
-    """,
-    unsafe_allow_html=True
+<h1>🚖 Smart Taxi Route Optimization</h1>
+
+<h3>Machine Learning Based ETA Prediction using XGBoost</h3>
+
+<p>
+Predict taxi trip duration, visualize routes, analyze traffic, and generate trip reports.
+</p>
+
+</div>
+""", unsafe_allow_html=True
 )
 
 st.divider()
@@ -63,6 +60,21 @@ st.divider()
 # ==========================================
 
 st.sidebar.title("🚖 Navigation")
+st.sidebar.markdown("---")
+
+st.sidebar.info("""
+### Smart Taxi Route Optimization
+
+✔ ETA Prediction
+
+✔ Route Visualization
+
+✔ Trip Analytics
+
+✔ PDF Report
+
+✔ Trip History
+""")
 
 page = st.sidebar.radio(
     "Select Page",
@@ -146,7 +158,7 @@ if page == "Prediction":
         
         save_history(result)
 
-        st.success("Prediction Completed Successfully ✅")
+        st.success("✅ ETA Prediction Generated Successfully!")
 
         st.divider()
 
@@ -234,25 +246,62 @@ if page == "Prediction":
 
 if page == "About":
 
-    st.header("🚖 About Project")
+    st.header("🚖 About Smart Taxi Route Optimization")
 
-    st.write("""
-    ### Smart Taxi Route Optimization
+    st.markdown("""
+    ## 📌 Project Overview
 
-    This project predicts taxi trip duration using Machine Learning.
+    Smart Taxi Route Optimization is an end-to-end Machine Learning web application that predicts the Estimated Time of Arrival (ETA) for taxi trips.
 
-    #### Technologies Used
+    The application uses an XGBoost Regression model trained on the NYC Taxi Trip Duration dataset.
+
+    ---
+
+    ## 🚀 Features
+
+    - ETA Prediction
+    - Interactive Route Map
+    - Traffic Score
+    - Route Quality
+    - Trip Analytics Dashboard
+    - PDF Report Generation
+    - Trip History
+
+    ---
+
+    ## 🛠 Tech Stack
 
     - Python
     - Streamlit
     - XGBoost
     - Scikit-Learn
-    - KMeans Clustering
+    - Pandas
+    - NumPy
+    - Plotly
+    - Folium
+    - OpenRouteService
 
-    #### Developed By
+    ---
 
-    Shivam Sharma
+    ## 👨‍💻 Developer
+
+    **Shivam Sharma**
+
+    Machine Learning Enthusiast | Python Developer
     """)
+    
+    st.divider()
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("ML Model", "XGBoost")
+
+    with col2:
+        st.metric("Deployment", "Streamlit Cloud")
+
+    with col3:
+        st.metric("Status", "Live ✅")
 
 # ==========================================
 # FOOTER
